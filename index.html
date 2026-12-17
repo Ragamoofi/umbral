@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMBRAL</title><link rel="stylesheet" href="style.css"></head>
+<body class="cover"><main class="stage">
+<svg class="door" viewBox="0 0 120 150" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="85%" r="75%"><stop offset="0" style="stop-color:var(--gold2)"/><stop offset=".55" style="stop-color:var(--gold);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient></defs>
+<path class="core" d="M24 144V68a36 36 0 0 1 72 0v76z" fill="url(#g)"/>
+<path d="M14 144V68a46 46 0 0 1 92 0v76" fill="none" style="stroke:var(--gold)" stroke-width="2.2"/>
+<path d="M5 144V68a55 55 0 0 1 110 0v76" fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".4"/>
+<path d="M0 144h120" style="stroke:var(--gold)" stroke-width="1.5" opacity=".7"/></svg>
+<h1 class="title">UMBRAL</h1>
+<p class="lede">Un juego de acertijos para quienes saben mirar dos veces.</p>
+<a class="cta" id="go" href="n/dd30dbe91408.html">Comenzar</a>
+<div class="tally" id="tally"></div>
+<ol class="rules">
+<li>Cada sello esconde una palabra. Escríbela en la <em>cerradura</em> al pie de la pantalla.</li>
+<li>La puerta siguiente no existe hasta que aciertas: la respuesta forma su dirección.</li>
+<li>Nadie te explicará nada. Las pistas son murmullos, no mapas.</li>
+<li>Guarda el enlace de cada sello. Si lo pierdes, empiezas de nuevo.</li>
+</ol></main>
+<script src="ambient.js"></script>
+<script>
+var t=JSON.parse(localStorage.getItem('umbral:trail')||'[]');
+if(t.length){t.sort(function(a,b){return a.n-b.n});var l=t[t.length-1];var g=document.getElementById('go');g.textContent='Continuar · Sello '+l.n;g.href='n/'+l.url;
+document.getElementById('tally').textContent='SELLOS CRUZADOS: '+(JSON.parse(localStorage.getItem('umbral:max')||'0'))+' DE 20';}
+</script></body></html>
